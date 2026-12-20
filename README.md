@@ -1,12 +1,15 @@
-# LEXICHAIN PRIME — Английские слова & Обучение (EN -> RU)
+# LEXICHAIN PRIME v2.0
 
-## Структура проекта
-- `index.html` — главная HTML-разметка сайта
-- `styles.css` — стили, тёмная/светлая тема, анимации и 3D флеш-карточки
-- `dictionary.js` — база из 61 913 английских слов + 215+ карточек EN->RU
-- `app.js` — логика игры (AI-бот 3 уровней, Блиц 15с, 2 игрока), озвучка слов (3-уровневая система: MP3 + Dictionary API + Web Speech), изучение слов, квиз и пользовательская база
-- `wordchain_prime_standalone.html` — автономная версия в одном файле (можно открыть двойным кликом в любом браузере)
+Игра в английские слова по цепочке + огромный словарь Oxford CEFR A1–C2 (EN → RU / TJ).
 
-## Как запустить
-1. Распакуйте архив и откройте `index.html` (или `wordchain_prime_standalone.html`) в любом браузере.
-2. Можно сразу залить `index.html`, `styles.css`, `dictionary.js`, `app.js` на любой хостинг (например, InfinityFree, GitHub Pages, Vercel, Netlify).
+## Оплата на карту (Alif Mobi / Dushanbe City / Корти Милли)
+Откройте `app.js` и впишите свои реквизиты в самом верху:
+```js
+const PAYMENT_CARD_NUMBER = "992900000000";
+const PAYMENT_CONTACT = "WhatsApp / Instagram / телефон";
+const CODE_SECRET = "LEXICHAIN_PRIME_2026";
+```
+Для генерации одноразовых кодов `+5 / +15 / +50` запустите `python3 generate_codes.py` — и отправляйте код игроку после получения перевода.
+
+## Вход через Google
+В `app.js` вставьте свой OAuth Client ID в `GOOGLE_CLIENT_ID`.

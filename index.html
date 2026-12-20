@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LEXICHAIN PRIME — Английские Слова & Обучение</title>
+  <title>LEXICHAIN PRIME v2.0 — Игра в слова & Oxford CEFR A1–C2 (EN / RU / TJ)</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
@@ -17,7 +17,7 @@
             mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace']
           },
           colors: {
-            obsidian: '#070B14',
+            obsidian: '#060913',
             surface: '#0F1629',
             card: '#141D35'
           }
@@ -29,61 +29,74 @@
 </head>
 <body class="antialiased selection:bg-indigo-500/30 selection:text-indigo-200">
   <div class="ambient-glow"></div>
+  <div class="cyber-grid"></div>
 
   <div class="relative z-10 flex flex-col min-h-screen">
     <!-- Top Header -->
-    <header class="sticky top-0 z-30 glass-panel border-b border-slate-500/15">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+    <header class="sticky top-0 z-30 glass-strong border-b border-slate-500/15">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
         <!-- Logo -->
         <div class="flex items-center gap-2.5 shrink-0">
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 via-violet-500 to-cyan-400 flex items-center justify-center shadow-lg shadow-indigo-500/25">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-indigo-500 via-violet-500 to-cyan-400 flex items-center justify-center shadow-lg shadow-indigo-500/30">
             <i data-lucide="link-2" class="w-5 h-5 text-white"></i>
           </div>
-          <div>
-            <div class="flex items-center gap-2">
-              <span class="font-extrabold tracking-tight text-base sm:text-lg bg-gradient-to-r from-indigo-400 via-violet-300 to-cyan-300 bg-clip-text text-transparent dark:from-indigo-300 dark:to-cyan-300">LEXICHAIN</span>
-              <span class="px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded bg-indigo-500/20 text-indigo-400 border border-indigo-400/30">PRIME</span>
+          <div class="hidden sm:block">
+            <div class="flex items-center gap-1.5">
+              <span class="font-extrabold tracking-tight text-base bg-gradient-to-r from-indigo-300 via-violet-300 to-cyan-300 bg-clip-text text-transparent">LEXICHAIN</span>
+              <span class="px-1.5 py-0.5 text-[9px] font-black uppercase tracking-wider rounded bg-indigo-500/20 text-indigo-300 border border-indigo-400/35">PRIME v2</span>
             </div>
-            <p class="text-[11px] text-slate-400 hidden sm:block">База: <span id="headerDbCount" class="font-mono font-semibold text-cyan-400">61 900+</span> англ. слов</p>
+            <p class="text-[10px] text-slate-400 leading-none mt-0.5">Слов: <span id="headerDbCount" class="font-mono font-semibold text-cyan-400">62 000+</span> · CEFR A1–C2</p>
           </div>
         </div>
 
         <!-- Main Navigation Tabs -->
-        <nav class="flex items-center gap-1 p-1 rounded-xl bg-slate-900/10 dark:bg-slate-950/50 border border-slate-500/15">
-          <button type="button" data-tab="game" class="nav-tab-btn px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-all bg-indigo-600 text-white shadow-md shadow-indigo-500/25">
+        <nav class="flex items-center gap-1 p-1 rounded-xl bg-slate-900/15 dark:bg-slate-950/60 border border-slate-500/15">
+          <button type="button" data-tab="game" class="nav-tab-btn px-2.5 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-all nav-pill-active">
             <i data-lucide="gamepad-2" class="w-4 h-4"></i>
             <span>Игра</span>
           </button>
-          <button type="button" data-tab="study" class="nav-tab-btn px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-all text-slate-500 dark:text-slate-300 hover:text-indigo-400">
+          <button type="button" data-tab="study" class="nav-tab-btn px-2.5 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-all text-slate-500 dark:text-slate-300 hover:text-indigo-400">
             <i data-lucide="book-open" class="w-4 h-4"></i>
-            <span class="hidden xs:inline sm:inline">Изучение</span>
+            <span class="hidden sm:inline">Изучение</span>
           </button>
-          <button type="button" data-tab="database" class="nav-tab-btn px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-all text-slate-500 dark:text-slate-300 hover:text-indigo-400">
+          <button type="button" data-tab="database" class="nav-tab-btn px-2.5 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-all text-slate-500 dark:text-slate-300 hover:text-indigo-400">
             <i data-lucide="database" class="w-4 h-4"></i>
-            <span class="hidden sm:inline">База слов</span>
+            <span class="hidden md:inline">База слов</span>
           </button>
         </nav>
 
-        <!-- Utility Controls -->
+        <!-- Utility & Account Controls -->
         <div class="flex items-center gap-1.5 shrink-0">
-          <button type="button" id="btnSoundToggle" title="Звуковые эффекты" class="w-9 h-9 rounded-lg glass-panel flex items-center justify-center text-slate-400 hover:text-indigo-400 transition">
+          <!-- Hint Balance Pill (Opens Hint Shop) -->
+          <button type="button" id="btnHeaderHints" title="Баланс подсказок — нажмите, чтобы открыть магазин" class="h-9 px-2.5 rounded-xl glass-panel border-amber-400/30 hover:border-amber-400/60 flex items-center gap-1.5 text-amber-400 font-bold text-xs transition">
+            <i data-lucide="lightbulb" class="w-3.5 h-3.5"></i>
+            <span id="headerHintCount" class="font-mono">3</span>
+          </button>
+
+          <!-- Account / Google Sign-In Pill -->
+          <button type="button" id="btnOpenAuth" title="Профиль и вход через Google" class="h-9 px-2.5 sm:px-3 rounded-xl glass-panel hover:border-indigo-400/60 flex items-center gap-1.5 text-xs font-semibold transition max-w-[140px]">
+            <span id="authAvatarDot" class="w-5 h-5 rounded-full bg-gradient-to-br from-indigo-500 to-cyan-400 text-[10px] font-black text-white flex items-center justify-center shrink-0">G</span>
+            <span id="authDisplayName" class="truncate hidden sm:inline">Войти</span>
+          </button>
+
+          <button type="button" id="btnSoundToggle" title="Звуковые эффекты" class="w-9 h-9 rounded-xl glass-panel flex items-center justify-center text-slate-400 hover:text-indigo-400 transition hidden md:flex">
             <i data-lucide="volume-2" class="w-4 h-4"></i>
           </button>
-          <button type="button" id="btnAutoSpeak" title="Авто-озвучка слов бота" class="w-9 h-9 rounded-lg glass-panel flex items-center justify-center text-slate-400 hover:text-cyan-400 transition">
+          <button type="button" id="btnAutoSpeak" title="Авто-озвучка слов бота" class="w-9 h-9 rounded-xl glass-panel flex items-center justify-center text-slate-400 hover:text-cyan-400 transition hidden md:flex">
             <i data-lucide="mic" class="w-4 h-4"></i>
           </button>
-          <button type="button" id="btnThemeToggle" title="Сменить тему" class="w-9 h-9 rounded-lg glass-panel flex items-center justify-center text-slate-400 hover:text-amber-400 transition">
+          <button type="button" id="btnThemeToggle" title="Сменить тему" class="w-9 h-9 rounded-xl glass-panel flex items-center justify-center text-slate-400 hover:text-amber-400 transition">
             <i data-lucide="sun" class="w-4 h-4"></i>
           </button>
         </div>
       </div>
     </header>
 
-    <!-- Toast Notification Container -->
+    <!-- Toast Container -->
     <div id="toastContainer" class="fixed top-20 right-4 z-50 flex flex-col gap-2 pointer-events-none max-w-sm"></div>
 
     <!-- MAIN CONTENT -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-6">
+    <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6">
 
       <!-- ==================== TAB 1: GAME ARENA ==================== -->
       <section id="view-game" class="tab-view grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
@@ -91,28 +104,28 @@
         <!-- Left / Main Arena (8 cols) -->
         <div class="lg:col-span-8 flex flex-col gap-4">
 
-          <!-- Mode & Controls Bar -->
-          <div class="glass-panel rounded-2xl p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+          <!-- Mode & Play Again Bar -->
+          <div class="glass-panel rounded-2xl p-3 sm:p-4 flex flex-wrap items-center justify-between gap-2.5">
             <div class="flex flex-wrap items-center gap-1.5">
-              <button type="button" data-mode="bot-easy" class="mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition border bg-indigo-500/20 text-indigo-300 border-indigo-400/40">
-                🤖 Бот: Лёгкий
+              <button type="button" data-mode="bot-easy" class="mode-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition border bg-indigo-500/20 text-indigo-300 border-indigo-400/40">
+                🤖 Лёгкий
               </button>
-              <button type="button" data-mode="bot-medium" class="mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition border border-transparent text-slate-400 hover:bg-slate-500/10">
-                ⚡ Бот: Средний
+              <button type="button" data-mode="bot-medium" class="mode-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition border border-transparent text-slate-400 hover:bg-slate-500/10">
+                ⚡ Средний
               </button>
-              <button type="button" data-mode="bot-hard" class="mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition border border-transparent text-slate-400 hover:bg-slate-500/10">
-                🔥 Бот: Профи
+              <button type="button" data-mode="bot-hard" class="mode-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition border border-transparent text-slate-400 hover:bg-slate-500/10">
+                🔥 Профи
               </button>
-              <button type="button" data-mode="blitz" class="mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition border border-transparent text-slate-400 hover:bg-slate-500/10">
+              <button type="button" data-mode="blitz" class="mode-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition border border-transparent text-slate-400 hover:bg-slate-500/10">
                 ⏱ Блиц 15с
               </button>
-              <button type="button" data-mode="pvp" class="mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition border border-transparent text-slate-400 hover:bg-slate-500/10">
+              <button type="button" data-mode="pvp" class="mode-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition border border-transparent text-slate-400 hover:bg-slate-500/10">
                 👥 2 Игрока
               </button>
             </div>
-            <button type="button" id="btnNewGame" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-100 dark:bg-slate-800/80 border border-slate-600/40 flex items-center gap-1.5 transition">
+            <button type="button" id="btnNewGame" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-indigo-600/90 to-violet-600/90 hover:from-indigo-500 hover:to-violet-500 text-white shadow-md shadow-indigo-500/25 flex items-center gap-1.5 transition active:scale-[0.98]">
               <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
-              <span>Новая игра</span>
+              <span>Играть заново</span>
             </button>
           </div>
 
@@ -120,27 +133,26 @@
           <div class="glass-panel rounded-2xl p-4 sm:p-5 relative overflow-hidden">
             <div class="flex flex-wrap items-center justify-between gap-4">
               <div class="flex items-center gap-4">
-                <div id="targetLetterBox" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-indigo-600 via-violet-600 to-cyan-500 flex flex-col items-center justify-center shadow-xl shadow-indigo-500/30 shrink-0">
+                <div id="targetLetterBox" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-indigo-600 via-violet-600 to-cyan-500 flex flex-col items-center justify-center shadow-xl shadow-indigo-500/35 shrink-0 pulse-letter">
                   <span class="text-[10px] uppercase tracking-widest text-indigo-100/80 font-bold">Буква</span>
                   <span id="targetLetterDisplay" class="text-3xl sm:text-4xl font-black text-white font-mono leading-none mt-0.5">A-Z</span>
                 </div>
                 <div>
-                  <div class="flex items-center gap-2">
-                    <span id="turnOwnerBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-400/30">Ваш ход</span>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span id="turnOwnerBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-400/35">Ваш ход</span>
                     <span id="chainCountBadge" class="text-xs font-mono text-slate-400">Цепочка: 0</span>
                   </div>
-                  <h1 id="turnHeadline" class="text-lg sm:text-xl font-bold mt-1.5">Напишите любое английское слово, чтобы начать!</h1>
+                  <h1 id="turnHeadline" class="text-base sm:text-xl font-extrabold mt-1.5">Напишите любое английское слово, чтобы начать!</h1>
                   <p id="turnSubtext" class="text-xs sm:text-sm text-slate-400 mt-0.5">Например: <button type="button" class="quick-start-word underline decoration-dotted text-cyan-400 hover:text-cyan-300 font-mono">cat</button>, <button type="button" class="quick-start-word underline decoration-dotted text-cyan-400 hover:text-cyan-300 font-mono">apple</button> или <button type="button" class="quick-start-word underline decoration-dotted text-cyan-400 hover:text-cyan-300 font-mono">dragon</button></p>
                 </div>
               </div>
 
-              <!-- Blitz Timer (shown in Blitz mode) -->
-              <div id="blitzTimerWrap" class="hidden flex-col items-end min-w-[96px]">
+              <!-- Blitz Timer -->
+              <div id="blitzTimerWrap" class="hidden flex-col items-end min-w-[92px]">
                 <span class="text-[11px] uppercase tracking-wider text-amber-400 font-bold">Таймер</span>
                 <span id="blitzTimeText" class="text-3xl font-black font-mono text-amber-400">15s</span>
               </div>
             </div>
-            <!-- Progress bar for Blitz -->
             <div id="blitzBarTrack" class="hidden w-full h-1.5 bg-slate-800/80 rounded-full mt-4 overflow-hidden">
               <div id="blitzBarFill" class="h-full bg-gradient-to-r from-amber-400 to-rose-500 transition-all duration-200" style="width: 100%"></div>
             </div>
@@ -148,7 +160,7 @@
 
           <!-- Word Chain Stream -->
           <div class="glass-panel rounded-2xl p-4 flex flex-col">
-            <div class="flex items-center justify-between mb-3 pb-2 border-b border-slate-500/15">
+            <div class="flex items-center justify-between mb-3 pb-2.5 border-b border-slate-500/15">
               <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-400">
                 <i data-lucide="git-commit-horizontal" class="w-4 h-4 text-indigo-400"></i>
                 <span>Цепочка слов</span>
@@ -156,9 +168,7 @@
               <span class="text-[11px] text-slate-400">Нажмите 🔊 на слове для озвучки</span>
             </div>
 
-            <div id="chainStream" class="custom-scroll h-[320px] sm:h-[360px] overflow-y-auto pr-1 space-y-2.5 flex flex-col">
-              <!-- Empty state rendered by JS -->
-            </div>
+            <div id="chainStream" class="custom-scroll h-[320px] sm:h-[360px] overflow-y-auto pr-1 space-y-2.5 flex flex-col"></div>
 
             <!-- Input Area -->
             <form id="wordForm" class="mt-4 pt-3 border-t border-slate-500/15">
@@ -171,7 +181,7 @@
                     autocapitalize="none"
                     spellcheck="false"
                     placeholder="Введите английское слово (например, cat)..."
-                    class="w-full h-12 pl-4 pr-20 rounded-xl bg-slate-900/10 dark:bg-slate-950/70 border border-slate-500/25 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/25 outline-none text-base font-mono font-semibold transition"
+                    class="w-full h-12 pl-4 pr-24 rounded-xl bg-slate-900/10 dark:bg-slate-950/75 border border-slate-500/25 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/25 outline-none text-base font-mono font-semibold transition"
                   />
                   <span id="inputMatchPill" class="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-500/15 text-slate-400">EN</span>
                 </div>
@@ -180,29 +190,29 @@
                     <span>Отправить</span>
                     <i data-lucide="send" class="w-4 h-4"></i>
                   </button>
-                  <button type="button" id="btnHint" title="Получить подсказку" class="h-12 px-4 rounded-xl glass-panel hover:border-amber-400/50 text-amber-400 font-bold text-sm flex items-center justify-center gap-1.5 transition">
+                  <button type="button" id="btnHint" title="Получить подсказку (3 бесплатно, дальше магазин)" class="h-12 px-4 rounded-xl glass-panel border-amber-400/35 hover:border-amber-400/70 text-amber-400 font-bold text-sm flex items-center justify-center gap-1.5 transition">
                     <i data-lucide="lightbulb" class="w-4 h-4"></i>
-                    <span id="hintCountLabel">3</span>
+                    <span id="hintCountLabel" class="font-mono">3</span>
                   </button>
                 </div>
               </div>
 
-              <!-- Validation Error / Unknown Word Add Prompt -->
+              <!-- Validation Error / Unknown Word / Hint -->
               <div id="feedbackBox" class="hidden mt-3 rounded-xl p-3 text-sm animate-pop"></div>
             </form>
           </div>
         </div>
 
-        <!-- Right Sidebar: Stats, Rules, Used Words (4 cols) -->
+        <!-- Right Sidebar: Stats, Game Over, Used Words, Shop Promo (4 cols) -->
         <div class="lg:col-span-4 flex flex-col gap-4">
           <!-- KPI Stats Grid -->
           <div class="grid grid-cols-2 gap-3">
-            <div class="glass-panel rounded-2xl p-3.5">
+            <div class="glass-panel rounded-2xl p-4">
               <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Очки</div>
               <div id="statScore" class="text-2xl font-black font-mono text-indigo-400 mt-1">0</div>
               <div class="text-[11px] text-slate-400 mt-0.5">Рекорд: <span id="statBestScore" class="font-mono text-emerald-400 font-semibold">0</span></div>
             </div>
-            <div class="glass-panel rounded-2xl p-3.5">
+            <div class="glass-panel rounded-2xl p-4">
               <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Серия</div>
               <div class="flex items-baseline gap-1.5 mt-1">
                 <span id="statStreak" class="text-2xl font-black font-mono text-amber-400">0</span>
@@ -212,16 +222,36 @@
             </div>
           </div>
 
-          <!-- Game Over Card (hidden until Blitz timeout or surrender) -->
-          <div id="gameOverBanner" class="hidden glass-panel rounded-2xl p-4 border-rose-500/40 bg-rose-500/10 animate-pop">
+          <!-- Game Over Card -->
+          <div id="gameOverBanner" class="hidden glass-panel rounded-2xl p-4 border-rose-500/45 bg-rose-500/10 animate-pop">
             <div class="flex items-center gap-2 text-rose-400 font-extrabold text-base">
               <i data-lucide="flag" class="w-5 h-5"></i>
               <span id="gameOverTitle">Игра окончена!</span>
             </div>
             <p id="gameOverDesc" class="text-xs text-slate-300 mt-1.5"></p>
-            <button type="button" id="btnPlayAgain" class="mt-3 w-full py-2 rounded-xl bg-rose-500 hover:bg-rose-400 text-white font-bold text-xs transition">
-              Сыграть ещё раз
+            <button type="button" id="btnPlayAgain" class="mt-3 w-full py-2.5 rounded-xl bg-gradient-to-r from-rose-500 to-orange-500 hover:from-rose-400 hover:to-orange-400 text-white font-bold text-xs shadow-lg transition flex items-center justify-center gap-1.5">
+              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+              <span>Играть заново</span>
             </button>
+          </div>
+
+          <!-- Hints Shop Quick Card -->
+          <div class="glass-panel rounded-2xl p-4 border-amber-400/25 bg-gradient-to-br from-amber-500/8 via-transparent to-indigo-500/8">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center">
+                  <i data-lucide="sparkles" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <div class="text-xs font-bold">Подсказки</div>
+                  <div class="text-[11px] text-slate-400">Осталось: <span id="sidebarHintCount" class="font-mono font-bold text-amber-400">3</span></div>
+                </div>
+              </div>
+              <button type="button" id="btnOpenHintShopCard" class="px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/35 text-amber-300 text-xs font-bold transition">
+                Магазин
+              </button>
+            </div>
+            <p class="text-[11px] text-slate-400 mt-2.5 leading-relaxed">Каждый игрок получает <strong class="text-amber-300">3 бесплатные подсказки</strong>. Нужны ещё? Пополните баланс в магазине подсказок.</p>
           </div>
 
           <!-- Used Words Vault -->
@@ -233,8 +263,7 @@
               </h2>
               <span id="usedWordsCount" class="text-xs font-mono px-2 py-0.5 rounded-full bg-slate-500/15 text-slate-400">0</span>
             </div>
-            <p class="text-[11px] text-slate-400 mb-3">Повтор слов запрещён правилами игры.</p>
-            <div id="usedWordsPills" class="custom-scroll max-h-44 overflow-y-auto flex flex-wrap gap-1.5">
+            <div id="usedWordsPills" class="custom-scroll max-h-40 overflow-y-auto flex flex-wrap gap-1.5">
               <span class="text-xs text-slate-500 italic">Пока нет сыгранных слов...</span>
             </div>
           </div>
@@ -242,43 +271,46 @@
           <!-- Quick Rules Card -->
           <div class="glass-panel rounded-2xl p-4">
             <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5 mb-2.5">
-              <i data-lucide="sparkles" class="w-3.5 h-3.5 text-cyan-400"></i>
+              <i data-lucide="shield-check" class="w-3.5 h-3.5 text-cyan-400"></i>
               <span>Правила LEXICHAIN</span>
             </h2>
             <ul class="space-y-2 text-xs text-slate-400 leading-relaxed">
               <li class="flex items-start gap-2">
                 <span class="text-indigo-400 font-bold">1.</span>
-                <span>Следующее слово начинается с <strong class="text-amber-400">последней буквы</strong> предыдущего (<span class="font-mono text-cyan-400">caT → TickeT → TigeR</span>).</span>
+                <span>Слово начинается с <strong class="text-amber-400">последней буквы</strong> предыдущего (<span class="font-mono text-cyan-400">caT → TickeT → TigeR</span>).</span>
               </li>
               <li class="flex items-start gap-2">
                 <span class="text-indigo-400 font-bold">2.</span>
-                <span>Одно и то же слово <strong class="text-rose-400">нельзя писать дважды</strong> за партию.</span>
+                <span>Одно слово <strong class="text-rose-400">нельзя писать дважды</strong> за одну партию.</span>
               </li>
               <li class="flex items-start gap-2">
                 <span class="text-indigo-400 font-bold">3.</span>
-                <span>Слова проверяются по базе из <strong class="text-emerald-400">61 900+</strong> английских слов. Если программа не знает слово — вы можете <strong class="text-indigo-400">добавить его в базу</strong> прямо во время игры!</span>
+                <span>Если программа не знает слово — нажмите <strong class="text-indigo-400">«+ Добавить в базу»</strong> и продолжайте играть.</span>
               </li>
             </ul>
           </div>
         </div>
       </section>
 
-      <!-- ==================== TAB 2: STUDY HUB (EN -> RU) ==================== -->
+      <!-- ==================== TAB 2: STUDY HUB (EN -> RU / TJ, CEFR A1-C2) ==================== -->
       <section id="view-study" class="tab-view hidden flex flex-col gap-5">
 
         <!-- Study Header & Progress -->
         <div class="glass-panel rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <h1 class="text-xl sm:text-2xl font-extrabold flex items-center gap-2.5">
-              <i data-lucide="graduation-cap" class="w-6 h-6 text-cyan-400"></i>
-              <span>Изучение английских слов (EN → RU)</span>
-            </h1>
-            <p class="text-xs sm:text-sm text-slate-400 mt-1">Учите слова с переводом, озвучкой и примерами, тренируйтесь на флеш-карточках и квизах.</p>
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 class="text-xl sm:text-2xl font-extrabold flex items-center gap-2.5">
+                <i data-lucide="graduation-cap" class="w-6 h-6 text-cyan-400"></i>
+                <span>Словарь Oxford CEFR A1–C2</span>
+              </h1>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-400/30">EN → RU / TJ</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1">Полная база из 3 книг (<span id="studyTotalBadge" class="font-mono font-semibold text-indigo-300">6 656</span> слов): часть речи, русский и таджикский переводы, озвучка, карточки и квиз.</p>
           </div>
-          <div class="flex flex-col sm:items-end gap-1.5 min-w-[210px]">
+          <div class="flex flex-col sm:items-end gap-1.5 min-w-[220px]">
             <div class="flex items-center justify-between sm:justify-end gap-3 text-xs font-semibold">
-              <span class="text-slate-400">Прогресс изучения:</span>
-              <span id="studyProgressText" class="font-mono text-emerald-400 font-bold">0 / 215</span>
+              <span class="text-slate-400">Выучено:</span>
+              <span id="studyProgressText" class="font-mono text-emerald-400 font-bold">0 / 6 656</span>
             </div>
             <div class="w-full sm:w-56 h-2.5 rounded-full bg-slate-800/80 overflow-hidden">
               <div id="studyProgressBar" class="h-full bg-gradient-to-r from-emerald-400 to-cyan-400 transition-all duration-300" style="width: 0%"></div>
@@ -286,48 +318,65 @@
           </div>
         </div>
 
-        <!-- Study Sub-modes Switcher -->
+        <!-- Study Sub-modes & Language Toggle -->
         <div class="flex flex-wrap items-center justify-between gap-3">
-          <div class="flex items-center gap-1.5 p-1 rounded-xl glass-panel">
-            <button type="button" data-study-mode="dictionary" class="study-mode-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-indigo-600 text-white transition flex items-center gap-1.5">
+          <div class="flex items-center gap-1 p-1 rounded-xl glass-panel">
+            <button type="button" data-study-mode="dictionary" class="study-mode-btn px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold nav-pill-active transition flex items-center gap-1.5">
               <i data-lucide="layout-grid" class="w-4 h-4"></i>
               <span>Словарь</span>
             </button>
-            <button type="button" data-study-mode="flashcards" class="study-mode-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-400 hover:text-indigo-400 transition flex items-center gap-1.5">
+            <button type="button" data-study-mode="flashcards" class="study-mode-btn px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-400 hover:text-indigo-400 transition flex items-center gap-1.5">
               <i data-lucide="layers" class="w-4 h-4"></i>
-              <span>Флеш-карточки</span>
+              <span>Карточки</span>
             </button>
-            <button type="button" data-study-mode="quiz" class="study-mode-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-400 hover:text-indigo-400 transition flex items-center gap-1.5">
+            <button type="button" data-study-mode="quiz" class="study-mode-btn px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-400 hover:text-indigo-400 transition flex items-center gap-1.5">
               <i data-lucide="brain" class="w-4 h-4"></i>
-              <span>Мини-квиз</span>
+              <span>Квиз</span>
             </button>
           </div>
 
-          <!-- Category Filter (applies to Dictionary & Flashcards) -->
           <div class="flex flex-wrap items-center gap-2">
-            <select id="studyCategorySelect" class="h-10 px-3 rounded-xl glass-panel text-xs sm:text-sm font-semibold outline-none focus:border-indigo-500">
-              <option value="all">Все категории</option>
-              <option value="nature">🌿 Животные и природа</option>
-              <option value="travel">✈️ Путешествия и места</option>
-              <option value="tech">💻 Технологии и IT</option>
-              <option value="food">🍎 Еда и напитки</option>
-              <option value="life">🏠 Повседневная жизнь</option>
-              <option value="verbs">⚡ Действия и глаголы</option>
-              <option value="traits">✨ Эмоции и качества</option>
-              <option value="custom">⭐ Мои добавленные слова</option>
-            </select>
+            <!-- Translation Display Toggle -->
+            <div class="flex items-center gap-1 p-1 rounded-xl glass-panel text-[11px] font-bold">
+              <button type="button" data-lang-mode="both" class="lang-mode-btn px-2.5 py-1.5 rounded-lg bg-indigo-500/25 text-indigo-300 transition">RU + TJ</button>
+              <button type="button" data-lang-mode="ru" class="lang-mode-btn px-2.5 py-1.5 rounded-lg text-slate-400 hover:text-indigo-300 transition">🇷🇺 RU</button>
+              <button type="button" data-lang-mode="tj" class="lang-mode-btn px-2.5 py-1.5 rounded-lg text-slate-400 hover:text-indigo-300 transition">🇹🇯 TJ</button>
+            </div>
+
             <div id="studySearchWrap" class="relative">
               <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-              <input id="studySearchInput" type="text" placeholder="Поиск EN или RU..." class="h-10 pl-9 pr-3 rounded-xl glass-panel text-xs sm:text-sm outline-none focus:border-indigo-500 w-44 sm:w-56" />
+              <input id="studySearchInput" type="text" placeholder="Поиск EN / RU / TJ..." class="h-10 pl-9 pr-3 rounded-xl glass-panel text-xs sm:text-sm outline-none focus:border-indigo-500 w-48 sm:w-60" />
             </div>
           </div>
         </div>
 
-        <!-- Study Sub-view 1: Dictionary Grid -->
-        <div id="study-panel-dictionary" class="study-panel">
+        <!-- CEFR Level Filter Pills -->
+        <div id="cefrFilterBar" class="flex flex-wrap items-center gap-1.5">
+          <button type="button" data-level="all" class="cefr-pill px-3 py-1.5 rounded-xl text-xs font-bold transition bg-indigo-600 text-white shadow">Все (<span id="cnt-all">0</span>)</button>
+          <button type="button" data-level="A1" class="cefr-pill px-3 py-1.5 rounded-xl text-xs font-bold transition glass-panel text-emerald-400 hover:border-emerald-400/50">A1 (<span id="cnt-A1">0</span>)</button>
+          <button type="button" data-level="A2" class="cefr-pill px-3 py-1.5 rounded-xl text-xs font-bold transition glass-panel text-teal-400 hover:border-teal-400/50">A2 (<span id="cnt-A2">0</span>)</button>
+          <button type="button" data-level="B1" class="cefr-pill px-3 py-1.5 rounded-xl text-xs font-bold transition glass-panel text-sky-400 hover:border-sky-400/50">B1 (<span id="cnt-B1">0</span>)</button>
+          <button type="button" data-level="B2" class="cefr-pill px-3 py-1.5 rounded-xl text-xs font-bold transition glass-panel text-indigo-400 hover:border-indigo-400/50">B2 (<span id="cnt-B2">0</span>)</button>
+          <button type="button" data-level="C1" class="cefr-pill px-3 py-1.5 rounded-xl text-xs font-bold transition glass-panel text-purple-400 hover:border-purple-400/50">C1 (<span id="cnt-C1">0</span>)</button>
+          <button type="button" data-level="C2" class="cefr-pill px-3 py-1.5 rounded-xl text-xs font-bold transition glass-panel text-rose-400 hover:border-rose-400/50">C2 (<span id="cnt-C2">0</span>)</button>
+          <button type="button" data-level="custom" class="cefr-pill px-3 py-1.5 rounded-xl text-xs font-bold transition glass-panel text-amber-400 hover:border-amber-400/50">⭐ Мои (<span id="cnt-custom">0</span>)</button>
+          <button type="button" data-level="learned" class="cefr-pill px-3 py-1.5 rounded-xl text-xs font-bold transition glass-panel text-emerald-300 hover:border-emerald-400/50">✓ Выучено (<span id="cnt-learned">0</span>)</button>
+        </div>
+
+        <!-- Study Sub-view 1: Paginated Dictionary Grid -->
+        <div id="study-panel-dictionary" class="study-panel flex flex-col gap-4">
+          <div class="flex items-center justify-between text-xs text-slate-400">
+            <span id="studyResultMeta">Показано 0 слов</span>
+            <span class="hidden sm:inline">Совет: нажмите на 🔊 чтобы услышать произношение</span>
+          </div>
           <div id="studyCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
           <div id="studyEmptyState" class="hidden glass-panel rounded-2xl p-10 text-center text-slate-400">
             <p class="font-semibold">Слова по вашему запросу не найдены.</p>
+          </div>
+          <div id="studyPaginationWrap" class="hidden flex items-center justify-center gap-3 pt-2">
+            <button type="button" id="btnLoadMoreWords" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-white text-xs sm:text-sm font-bold shadow-lg transition">
+              Показать ещё
+            </button>
           </div>
         </div>
 
@@ -335,22 +384,31 @@
         <div id="study-panel-flashcards" class="study-panel hidden flex flex-col items-center py-4 gap-5">
           <div class="text-xs font-mono text-slate-400">Карточка <span id="fcCounter" class="text-indigo-400 font-bold">1 / 1</span> — нажмите на карточку, чтобы перевернуть</div>
 
-          <div id="flashcardBox" class="perspective-1000 w-full max-w-md h-64 sm:h-72 cursor-pointer select-none">
+          <div id="flashcardBox" class="perspective-1000 w-full max-w-md h-72 sm:h-80 cursor-pointer select-none">
             <div id="flashcardInner" class="flashcard-inner">
               <!-- Front (EN) -->
-              <div class="flashcard-face glass-panel rounded-3xl p-6 flex flex-col items-center justify-center text-center border-indigo-500/30 shadow-2xl">
-                <span id="fcCatBadge" class="px-3 py-1 rounded-full text-[11px] font-bold bg-indigo-500/15 text-indigo-400 uppercase tracking-wider mb-4">Категория</span>
-                <div id="fcWordEn" class="text-4xl sm:text-5xl font-black font-mono tracking-tight">apple</div>
-                <button type="button" id="btnFcSpeak" class="mt-5 px-4 py-2 rounded-xl bg-slate-500/15 hover:bg-indigo-500/20 text-xs font-semibold flex items-center gap-1.5 transition">
+              <div class="flashcard-face glass-panel rounded-3xl p-6 flex flex-col items-center justify-center text-center border-indigo-500/35 shadow-2xl">
+                <div class="flex items-center gap-2 mb-4">
+                  <span id="fcLevelBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-black cefr-A1">A1</span>
+                  <span id="fcPosBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-500/15 text-slate-300">сущ.</span>
+                </div>
+                <div id="fcWordEn" class="text-3xl sm:text-5xl font-black font-mono tracking-tight">apple</div>
+                <button type="button" id="btnFcSpeak" class="mt-6 px-4 py-2 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/35 border border-indigo-400/30 text-xs font-semibold flex items-center gap-1.5 transition">
                   <i data-lucide="volume-2" class="w-4 h-4 text-cyan-400"></i>
                   <span>Прослушать</span>
                 </button>
               </div>
-              <!-- Back (RU) -->
-              <div class="flashcard-face flashcard-back glass-panel rounded-3xl p-6 flex flex-col items-center justify-center text-center border-emerald-500/35 bg-emerald-950/20 shadow-2xl">
-                <span class="text-[11px] uppercase tracking-widest text-emerald-400 font-bold mb-2">Перевод на русский</span>
-                <div id="fcWordRu" class="text-3xl sm:text-4xl font-extrabold text-emerald-300">яблоко</div>
-                <p id="fcExample" class="text-xs sm:text-sm text-slate-400 mt-4 italic max-w-xs"></p>
+              <!-- Back (RU + TJ) -->
+              <div class="flashcard-face flashcard-back glass-panel rounded-3xl p-6 flex flex-col items-center justify-center text-center border-emerald-500/40 bg-emerald-950/25 shadow-2xl">
+                <div id="fcRuWrap" class="mb-3">
+                  <span class="text-[10px] uppercase tracking-widest text-emerald-400 font-bold">🇷🇺 Русский перевод</span>
+                  <div id="fcWordRu" class="text-2xl sm:text-3xl font-extrabold text-emerald-300 mt-1">яблоко</div>
+                </div>
+                <div id="fcTjWrap" class="mb-2">
+                  <span class="text-[10px] uppercase tracking-widest text-cyan-400 font-bold">🇹🇯 Тоҷикӣ (Tajik)</span>
+                  <div id="fcWordTj" class="text-xl sm:text-2xl font-bold text-cyan-200 mt-1">себ</div>
+                </div>
+                <p id="fcExample" class="text-xs text-slate-400 mt-3 italic max-w-xs"></p>
               </div>
             </div>
           </div>
@@ -360,9 +418,12 @@
               <i data-lucide="chevron-left" class="w-4 h-4"></i>
               <span>Назад</span>
             </button>
+            <button type="button" id="btnFcRandom" class="px-3.5 py-2.5 rounded-xl glass-panel hover:border-cyan-400/50 text-cyan-400 text-xs sm:text-sm font-bold flex items-center gap-1.5 transition" title="Случайная карточка">
+              <i data-lucide="shuffle" class="w-4 h-4"></i>
+            </button>
             <button type="button" id="btnFcToggleLearned" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-lg shadow-emerald-500/25 transition">
               <i data-lucide="check-circle-2" class="w-4 h-4"></i>
-              <span id="fcLearnedBtnText">Отметить выученным</span>
+              <span id="fcLearnedBtnText">Выучено</span>
             </button>
             <button type="button" id="btnFcNext" class="px-4 py-2.5 rounded-xl glass-panel hover:border-indigo-400/50 text-xs sm:text-sm font-bold flex items-center gap-1.5 transition">
               <span>Дальше</span>
@@ -374,13 +435,13 @@
         <!-- Study Sub-view 3: Quick Quiz -->
         <div id="study-panel-quiz" class="study-panel hidden max-w-xl mx-auto w-full">
           <div class="glass-panel rounded-3xl p-6 text-center">
-            <div class="flex items-center justify-between text-xs font-mono text-slate-400 mb-5">
-              <span>Квиз EN → RU</span>
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-slate-400 mb-5">
+              <span id="quizLevelLabel" class="px-2 py-0.5 rounded-md bg-indigo-500/15 text-indigo-300 font-bold">Квиз: Все уровни</span>
               <span>Счёт: <strong id="quizScore" class="text-emerald-400">0</strong> | Серия: <strong id="quizStreak" class="text-amber-400">0</strong></span>
             </div>
             <div class="text-xs uppercase tracking-widest text-indigo-400 font-bold">Выберите правильный перевод</div>
             <div class="flex items-center justify-center gap-3 mt-2 mb-6">
-              <h2 id="quizPromptWord" class="text-4xl font-black font-mono">tiger</h2>
+              <h2 id="quizPromptWord" class="text-3xl sm:text-4xl font-black font-mono">tiger</h2>
               <button type="button" id="btnQuizSpeak" class="w-10 h-10 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-400 flex items-center justify-center transition">
                 <i data-lucide="volume-2" class="w-5 h-5"></i>
               </button>
@@ -401,17 +462,17 @@
               <i data-lucide="database" class="w-5 h-5 text-indigo-400"></i>
               <span>База данных слов</span>
             </h1>
-            <p class="text-xs text-slate-400 mt-1">Вся проверка слов в игре работает на встроенном словаре + ваших добавленных словах.</p>
+            <p class="text-xs text-slate-400 mt-1">Проверка слов в игре идёт по встроенному словарю + базе CEFR A1–C2 + вашим словам.</p>
             <div class="grid grid-cols-3 gap-2.5 mt-4">
-              <div class="rounded-xl bg-slate-900/10 dark:bg-slate-950/60 p-3 border border-slate-500/15 text-center">
-                <div id="dbBuiltInCount" class="text-lg font-black font-mono text-cyan-400">61 904</div>
+              <div class="rounded-xl bg-slate-900/15 dark:bg-slate-950/60 p-3 border border-slate-500/15 text-center">
+                <div id="dbBuiltInCount" class="text-lg font-black font-mono text-cyan-400">62 000</div>
                 <div class="text-[10px] uppercase tracking-wider text-slate-400 mt-0.5">Встроено</div>
               </div>
-              <div class="rounded-xl bg-slate-900/10 dark:bg-slate-950/60 p-3 border border-slate-500/15 text-center">
-                <div id="dbStudyCount" class="text-lg font-black font-mono text-emerald-400">215</div>
-                <div class="text-[10px] uppercase tracking-wider text-slate-400 mt-0.5">EN→RU</div>
+              <div class="rounded-xl bg-slate-900/15 dark:bg-slate-950/60 p-3 border border-slate-500/15 text-center">
+                <div id="dbStudyCount" class="text-lg font-black font-mono text-emerald-400">6 656</div>
+                <div class="text-[10px] uppercase tracking-wider text-slate-400 mt-0.5">CEFR RU/TJ</div>
               </div>
-              <div class="rounded-xl bg-slate-900/10 dark:bg-slate-950/60 p-3 border border-slate-500/15 text-center">
+              <div class="rounded-xl bg-slate-900/15 dark:bg-slate-950/60 p-3 border border-slate-500/15 text-center">
                 <div id="dbCustomCount" class="text-lg font-black font-mono text-amber-400">0</div>
                 <div class="text-[10px] uppercase tracking-wider text-slate-400 mt-0.5">Ваши слова</div>
               </div>
@@ -441,9 +502,15 @@
               <label class="block text-[11px] font-semibold text-slate-400 mb-1">Английское слово (только латиница) *</label>
               <input id="dbNewEn" type="text" required placeholder="например, cyberpunk" class="w-full h-10 px-3 rounded-xl bg-slate-900/10 dark:bg-slate-950/60 border border-slate-500/20 text-sm font-mono outline-none focus:border-indigo-500" />
             </div>
-            <div>
-              <label class="block text-[11px] font-semibold text-slate-400 mb-1">Перевод на русский (необязательно)</label>
-              <input id="dbNewRu" type="text" placeholder="например, киберпанк" class="w-full h-10 px-3 rounded-xl bg-slate-900/10 dark:bg-slate-950/60 border border-slate-500/20 text-sm outline-none focus:border-indigo-500" />
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-400 mb-1">Перевод (RU)</label>
+                <input id="dbNewRu" type="text" placeholder="киберпанк" class="w-full h-10 px-3 rounded-xl bg-slate-900/10 dark:bg-slate-950/60 border border-slate-500/20 text-sm outline-none focus:border-indigo-500" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-400 mb-1">Тарҷума (TJ)</label>
+                <input id="dbNewTj" type="text" placeholder="киберпанк" class="w-full h-10 px-3 rounded-xl bg-slate-900/10 dark:bg-slate-950/60 border border-slate-500/20 text-sm outline-none focus:border-indigo-500" />
+              </div>
             </div>
             <button type="submit" class="w-full h-10 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-xs font-bold shadow-lg shadow-emerald-500/20 transition">
               Сохранить слово в базу данных
@@ -459,7 +526,7 @@
                 <i data-lucide="star" class="w-4 h-4 text-amber-400"></i>
                 <span>Пользовательские слова в базе</span>
               </h2>
-              <p class="text-[11px] text-slate-400">Сохраняются локально в браузере и сразу доступны в игре и в разделе «Изучение».</p>
+              <p class="text-[11px] text-slate-400">Сохраняются отдельно для каждого аккаунта в браузере.</p>
             </div>
             <div class="flex items-center gap-2">
               <button type="button" id="btnExportDb" class="px-3 py-1.5 rounded-lg glass-panel hover:border-indigo-400/50 text-xs font-semibold flex items-center gap-1.5 transition">
@@ -474,15 +541,15 @@
             </div>
           </div>
 
-          <div id="customWordsList" class="mt-4 space-y-2 max-h-[420px] overflow-y-auto custom-scroll pr-1"></div>
+          <div id="customWordsList" class="mt-4 space-y-2 max-h-[460px] overflow-y-auto custom-scroll pr-1"></div>
         </div>
       </section>
     </main>
   </div>
 
-  <!-- MODAL: Add Unknown Word During Gameplay -->
+  <!-- MODAL 1: Add Unknown Word During Gameplay -->
   <div id="addWordModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4">
-    <div class="glass-panel rounded-2xl max-w-md w-full p-6 border-indigo-500/35 shadow-2xl animate-pop">
+    <div class="glass-strong rounded-2xl max-w-md w-full p-6 border-indigo-500/40 shadow-2xl animate-pop">
       <div class="flex items-center justify-between mb-3">
         <h3 class="text-base font-extrabold flex items-center gap-2">
           <i data-lucide="database-zap" class="w-5 h-5 text-indigo-400"></i>
@@ -492,20 +559,161 @@
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
-      <p class="text-xs text-slate-400 mb-4">Программа не нашла это слово в стандартном словаре. Добавьте его в базу данных — оно сохранится навсегда и сразу засчитается в текущей игре!</p>
+      <p class="text-xs text-slate-400 mb-4">Программа не нашла это слово в словаре. Добавьте его в базу — оно сохранится в вашем профиле и сразу засчитается в текущей игре!</p>
       <form id="modalAddForm" class="space-y-3">
         <div>
           <label class="block text-[11px] font-semibold text-slate-400 mb-1">Английское слово</label>
-          <input id="modalWordEn" type="text" readonly class="w-full h-10 px-3 rounded-xl bg-slate-900/20 dark:bg-slate-950/80 border border-indigo-500/30 font-mono font-bold text-indigo-400 outline-none" />
+          <input id="modalWordEn" type="text" readonly class="w-full h-10 px-3 rounded-xl bg-slate-900/25 dark:bg-slate-950/80 border border-indigo-500/35 font-mono font-bold text-indigo-400 outline-none" />
         </div>
         <div>
-          <label class="block text-[11px] font-semibold text-slate-400 mb-1">Перевод на русский (для раздела «Изучение»)</label>
+          <label class="block text-[11px] font-semibold text-slate-400 mb-1">Перевод на русский (RU)</label>
           <input id="modalWordRu" type="text" placeholder="Введите перевод (необязательно)" class="w-full h-10 px-3 rounded-xl bg-slate-900/10 dark:bg-slate-950/60 border border-slate-500/25 text-sm outline-none focus:border-indigo-500" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-semibold text-slate-400 mb-1">Тарҷума (TJ)</label>
+          <input id="modalWordTj" type="text" placeholder="Необязательно" class="w-full h-10 px-3 rounded-xl bg-slate-900/10 dark:bg-slate-950/60 border border-slate-500/25 text-sm outline-none focus:border-indigo-500" />
         </div>
         <div class="flex gap-2 pt-2">
           <button type="button" id="btnCancelModal" class="flex-1 h-10 rounded-xl glass-panel text-xs font-bold text-slate-400 hover:text-slate-200 transition">Отмена</button>
           <button type="submit" class="flex-1 h-10 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-white text-xs font-bold shadow-lg transition">Добавить и сыграть</button>
         </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 2: Hints Shop (3 Free + Paid Packs) -->
+  <div id="hintShopModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4">
+    <div class="glass-strong rounded-3xl max-w-lg w-full p-6 border-amber-400/35 shadow-2xl animate-pop">
+      <div class="flex items-center justify-between mb-2">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center border border-amber-400/30">
+            <i data-lucide="lightbulb" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="text-base sm:text-lg font-extrabold">Магазин подсказок</h3>
+            <p class="text-[11px] text-slate-400">Ваш баланс: <strong id="shopCurrentHints" class="text-amber-400 font-mono">3</strong> подсказок</p>
+          </div>
+        </div>
+        <button type="button" id="btnCloseHintShop" class="w-8 h-8 rounded-lg hover:bg-slate-500/15 flex items-center justify-center text-slate-400">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="rounded-xl bg-sky-500/12 border border-sky-400/30 p-3 text-[11px] text-sky-200 leading-relaxed mb-4 flex items-start gap-2.5">
+        <i data-lucide="send" class="w-4 h-4 text-sky-400 shrink-0 mt-0.5"></i>
+        <span><strong>Оплата через Telegram Stars (⭐):</strong> выберите пакет — откроется Telegram-бот. После оплаты бот сразу выдаст код <code class="font-mono text-cyan-300">LXP-...</code> — вставьте его ниже, и подсказки начислятся мгновенно.</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+        <!-- Pack 1 -->
+        <button type="button" data-tg-pack="buy_5" data-pack-name="Старт (+5)" class="tg-pack-btn glass-panel rounded-2xl p-4 text-left hover:border-sky-400/60 transition flex flex-col justify-between gap-3">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Старт</span>
+            <div class="text-2xl font-black font-mono text-amber-400 mt-1">+5</div>
+            <div class="text-[11px] text-slate-400">подсказок</div>
+          </div>
+          <div class="py-1.5 px-2.5 rounded-lg bg-sky-500/20 border border-sky-400/30 text-center font-bold text-xs text-sky-200">25 ⭐ Telegram</div>
+        </button>
+
+        <!-- Pack 2 -->
+        <button type="button" data-tg-pack="buy_15" data-pack-name="Оптимальный (+15)" class="tg-pack-btn glass-panel rounded-2xl p-4 text-left border-indigo-400/50 bg-indigo-500/10 hover:border-indigo-400 transition flex flex-col justify-between gap-3 relative overflow-hidden">
+          <span class="absolute top-2 right-2 text-[9px] font-black uppercase px-1.5 py-0.5 rounded bg-indigo-500 text-white">Хит</span>
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-indigo-300">Оптимальный</span>
+            <div class="text-2xl font-black font-mono text-indigo-300 mt-1">+15</div>
+            <div class="text-[11px] text-slate-400">подсказок</div>
+          </div>
+          <div class="py-1.5 px-2.5 rounded-lg bg-gradient-to-r from-sky-500 to-indigo-600 text-center font-bold text-xs text-white">60 ⭐ Telegram</div>
+        </button>
+
+        <!-- Pack 3 -->
+        <button type="button" data-tg-pack="buy_50" data-pack-name="PRO (+50)" class="tg-pack-btn glass-panel rounded-2xl p-4 text-left border-emerald-400/35 hover:border-emerald-400/70 transition flex flex-col justify-between gap-3">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-400">PRO</span>
+            <div class="text-2xl font-black font-mono text-emerald-400 mt-1">+50</div>
+            <div class="text-[11px] text-slate-400">подсказок</div>
+          </div>
+          <div class="py-1.5 px-2.5 rounded-lg bg-emerald-600/80 text-center font-bold text-xs text-white">150 ⭐ Telegram</div>
+        </button>
+      </div>
+
+      <!-- Activate Code Form -->
+      <form id="redeemCodeForm" class="pt-4 border-t border-slate-500/15 space-y-2">
+        <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400">Активировать код из Telegram-бота</label>
+        <div class="flex gap-2">
+          <input id="redeemCodeInput" type="text" autocomplete="off" placeholder="LXP-15-A3F9-1C2D3E" class="flex-1 h-11 px-3.5 rounded-xl bg-slate-900/10 dark:bg-slate-950/70 border border-slate-500/25 focus:border-sky-400 outline-none text-xs sm:text-sm font-mono uppercase tracking-wide" />
+          <button type="submit" class="px-5 h-11 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white text-xs font-bold shadow-lg shadow-sky-500/25 transition shrink-0">
+            Активировать
+          </button>
+        </div>
+        <div id="redeemFeedback" class="text-xs min-h-[18px]"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 3: Google Sign-In & Local Profile Switcher -->
+  <div id="authModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4">
+    <div class="glass-strong rounded-3xl max-w-md w-full p-6 border-indigo-400/35 shadow-2xl animate-pop">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-base sm:text-lg font-extrabold flex items-center gap-2">
+          <i data-lucide="user-circle-2" class="w-5 h-5 text-indigo-400"></i>
+          <span>Профиль и сохранение</span>
+        </h3>
+        <button type="button" id="btnCloseAuth" class="w-8 h-8 rounded-lg hover:bg-slate-500/15 flex items-center justify-center text-slate-400">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Current Account Summary -->
+      <div id="authActiveCard" class="glass-panel rounded-2xl p-4 mb-4 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div id="authModalAvatar" class="w-11 h-11 rounded-full bg-gradient-to-br from-indigo-500 to-cyan-400 flex items-center justify-center font-black text-white text-base shrink-0">Г</div>
+          <div class="min-w-0">
+            <div id="authModalName" class="font-bold text-sm truncate">Гость</div>
+            <div id="authModalSub" class="text-[11px] text-slate-400 truncate">Локальное сохранение в браузере</div>
+          </div>
+        </div>
+        <button type="button" id="btnLogout" class="hidden px-2.5 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-400 text-xs font-bold transition shrink-0">Выйти</button>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2 mb-4 text-center">
+        <div class="rounded-xl bg-slate-900/15 dark:bg-slate-950/60 p-2.5 border border-slate-500/15">
+          <div id="profBestScore" class="font-mono font-black text-sm text-indigo-400">0</div>
+          <div class="text-[10px] text-slate-400">Рекорд</div>
+        </div>
+        <div class="rounded-xl bg-slate-900/15 dark:bg-slate-950/60 p-2.5 border border-slate-500/15">
+          <div id="profLearned" class="font-mono font-black text-sm text-emerald-400">0</div>
+          <div class="text-[10px] text-slate-400">Выучено</div>
+        </div>
+        <div class="rounded-xl bg-slate-900/15 dark:bg-slate-950/60 p-2.5 border border-slate-500/15">
+          <div id="profHints" class="font-mono font-black text-sm text-amber-400">3</div>
+          <div class="text-[10px] text-slate-400">Подсказки</div>
+        </div>
+      </div>
+
+      <!-- Google Sign-In Section -->
+      <div class="space-y-2.5 mb-4">
+        <button type="button" id="btnGoogleSignIn" class="w-full h-11 rounded-xl bg-white hover:bg-slate-100 text-slate-900 font-bold text-xs sm:text-sm flex items-center justify-center gap-2.5 shadow-md transition">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#EA4335" d="M12 5.04c1.68 0 3.19.58 4.38 1.71l3.28-3.28C17.68 1.62 15.08.5 12 .5 7.42.5 3.47 3.13 1.54 6.96l3.82 2.97C6.27 7.16 8.9 5.04 12 5.04z"/>
+            <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58l3.7 2.87c2.16-1.99 3.72-4.93 3.72-8.69z"/>
+            <path fill="#FBBC05" d="M5.36 14.07A7.01 7.01 0 0 1 5 12c0-.72.13-1.42.36-2.07L1.54 6.96A11.46 11.46 0 0 0 .5 12c0 1.85.44 3.6 1.04 5.04l3.82-2.97z"/>
+            <path fill="#34A853" d="M12 23.5c3.11 0 5.72-1.03 7.63-2.79l-3.7-2.87c-1.03.69-2.34 1.1-3.93 1.1-3.1 0-5.73-2.12-6.64-4.87l-3.82 2.97C3.47 20.87 7.42 23.5 12 23.5z"/>
+          </svg>
+          <span>Войти через Google</span>
+        </button>
+        <div id="gsiButtonContainer" class="flex justify-center"></div>
+        <p id="googleStatusNote" class="text-[11px] text-slate-400 text-center">Для live Google OAuth укажите свой <code class="font-mono text-indigo-300">GOOGLE_CLIENT_ID</code> в <code class="font-mono">app.js</code> при публикации на домене.</p>
+      </div>
+
+      <!-- Local Profile Login Form -->
+      <form id="localAuthForm" class="pt-3 border-t border-slate-500/15 space-y-2.5">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Или локальный профиль (работает сразу)</div>
+        <div class="flex gap-2">
+          <input id="localProfileInput" type="text" maxlength="32" placeholder="Имя или email..." class="flex-1 h-10 px-3 rounded-xl bg-slate-900/10 dark:bg-slate-950/60 border border-slate-500/25 text-xs sm:text-sm outline-none focus:border-indigo-500" />
+          <button type="submit" class="px-4 h-10 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition">Сохранить</button>
+        </div>
+        <div id="savedProfilesList" class="flex flex-wrap gap-1.5 pt-1"></div>
       </form>
     </div>
   </div>
